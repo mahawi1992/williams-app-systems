@@ -1,0 +1,33 @@
+{
+  "name": "@was-os/kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "WAS OS shared bricks — router, state, theme, cedar, auth, sync, copilot, rules, fetch, events, xstate",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./router": "./src/router/index.ts",
+    "./state": "./src/state/index.ts",
+    "./theme": "./src/theme/index.ts",
+    "./cedar": "./src/cedar/index.ts",
+    "./auth": "./src/auth/index.ts",
+    "./sync": "./src/sync/index.ts",
+    "./copilot": "./src/copilot/index.ts",
+    "./rules": "./src/rules/index.ts",
+    "./fetch": "./src/fetch/index.ts",
+    "./events": "./src/events/index.ts",
+    "./xstate": "./src/xstate/index.ts"
+  },
+  "scripts": {
+    "build": "echo \"(typecheck-only build)\" && tsc --noEmit",
+    "lint": "echo \"(lint placeholder)\" && exit 0",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"(test placeholder)\" && exit 0",
+    "clean": "rm -rf node_modules/.cache tsconfig.tsbuildinfo"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

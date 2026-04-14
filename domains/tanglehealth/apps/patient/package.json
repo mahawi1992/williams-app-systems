@@ -1,0 +1,14 @@
+{
+  "name": "@tanglehealth/patient",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tangle Health patient portal — scaffold",
+  "scripts": {
+    "build": "echo \"(scaffold — no build yet)\" && exit 0",
+    "lint": "echo \"(lint placeholder)\" && exit 0",
+    "typecheck": "echo \"(typecheck placeholder)\" && exit 0",
+    "test": "echo \"(test placeholder)\" && exit 0",
+    "clean": "echo \"(nothing to clean)\""
+  }
+}

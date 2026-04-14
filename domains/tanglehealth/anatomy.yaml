@@ -1,0 +1,47 @@
+# Tangle Health — connected domain manifest
+#
+# A domain is a sub-anatomy: its own organs, its own boundaries, plugged
+# into the root WAS OS via @was-os/kit and its own MCP server.
+
+apiVersion: anatomy.wasos.dev/v1
+kind: Anatomy
+metadata:
+  name: tanglehealth
+  version: 0.1.0
+  description: >
+    Healthcare domain — patient records, appointments, clinical copilot
+    tooling. Brings domain-specific organs on top of @was-os/kit.
+
+spec:
+  organs:
+    brain:
+      description: Clinical rules, HIPAA policies, triage logic.
+      paths:
+        - apps/clinician
+
+    heart:
+      description: FHIR fetch, EHR sync, clinical events.
+      paths:
+        - mcp-server
+
+    skin:
+      description: Patient-facing and clinician-facing UI.
+      paths:
+        - apps/patient
+        - apps/clinician
+
+  boundaries:
+    - id: skin-not-heart
+      rule: forbid_import
+      from: skin
+      to: heart
+      rationale: >
+        Clinical UIs must not talk to FHIR directly — route through
+        the MCP server (heart) so auditing and consent checks apply.
+
+    - id: brain-must-gate-phi
+      rule: no_business_logic
+      from: skin
+      rationale: >
+        PHI access decisions belong in brain; skin must never inline
+        a policy check.

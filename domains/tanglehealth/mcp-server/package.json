@@ -1,0 +1,18 @@
+{
+  "name": "@tanglehealth/mcp-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tangle Health MCP server — clinical tools (heart organ)",
+  "main": "./src/index.ts",
+  "scripts": {
+    "build": "echo \"(typecheck-only build)\" && tsc --noEmit",
+    "lint": "echo \"(lint placeholder)\" && exit 0",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"(test placeholder)\" && exit 0",
+    "clean": "rm -rf node_modules/.cache"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

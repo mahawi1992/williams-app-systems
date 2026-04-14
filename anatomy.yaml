@@ -1,0 +1,127 @@
+# WAS OS — Anatomy Protocol Manifest (root)
+#
+# The Anatomy Protocol models a software system as a body with organs.
+# Each organ has a single responsibility and strict boundaries enforced
+# at build time. This manifest is the source of truth for the monorepo.
+#
+# Certification: `pnpm anatomy:validate` must pass before merge.
+
+apiVersion: anatomy.wasos.dev/v1
+kind: Anatomy
+metadata:
+  name: williams-app-systems
+  version: 0.1.0
+  description: >
+    WAS OS — the root application system for Williams App Systems.
+    A TanStack Start app shell + @was-os/kit shared bricks + connected
+    domain manifests.
+
+spec:
+  # ─────────────────────────────────────────────────────────────────
+  # ORGANS
+  # Each organ maps to one or more workspace packages/directories.
+  # ─────────────────────────────────────────────────────────────────
+  organs:
+
+    brain:
+      description: >
+        Rules, policies, state machines, business logic. Pure logic —
+        no DOM, no HTTP, no UI. The decision-making organ.
+      paths:
+        - packages/was-kit/src/rules
+        - packages/was-kit/src/xstate
+        - packages/was-kit/src/state
+
+    heart:
+      description: >
+        Data flow, fetch orchestration, sync, events, persistence.
+        Pumps data through the system. Never touches UI directly.
+      paths:
+        - packages/was-kit/src/fetch
+        - packages/was-kit/src/sync
+        - packages/was-kit/src/events
+
+    skeleton:
+      description: >
+        Structural composition — routing, layouts, navigation shells.
+        Holds the body up. No business logic, no data fetching.
+      paths:
+        - packages/was-kit/src/router
+        - apps/was-os/app/routes
+
+    skin:
+      description: >
+        Visual surface — theme, tokens, components the user touches.
+        Presentation only. Receives data, emits events.
+      paths:
+        - packages/was-kit/src/theme
+        - packages/was-kit/src/cedar
+        - apps/was-os/app/components
+        - apps/was-os/app/styles
+
+    immune:
+      description: >
+        Auth, authorization, validation, rate limiting, CSRF, input
+        sanitization. Protects the body from the outside world.
+      paths:
+        - packages/was-kit/src/auth
+
+    voice:
+      description: >
+        Copilot / agent I/O — how the system speaks and listens to
+        LLMs and humans through natural language. Must route through
+        immune for any action.
+      paths:
+        - packages/was-kit/src/copilot
+
+  # ─────────────────────────────────────────────────────────────────
+  # BOUNDARIES
+  # Import and behavior rules enforced by the anatomy validator.
+  # `from` and `to` refer to organ names above.
+  # ─────────────────────────────────────────────────────────────────
+  boundaries:
+    - id: skin-not-heart
+      rule: forbid_import
+      from: skin
+      to: heart
+      rationale: >
+        Skin (presentation) must not directly fetch or mutate data.
+        It receives props/signals and emits events; brain and heart
+        coordinate data flow.
+
+    - id: skeleton-no-business-logic
+      rule: no_business_logic
+      from: skeleton
+      rationale: >
+        Skeleton only composes structure. Any conditional that
+        depends on domain rules must live in brain.
+
+    - id: voice-through-immune
+      rule: must_route_through
+      from: voice
+      through: immune
+      rationale: >
+        Every copilot-initiated action must pass auth / validation
+        before reaching heart or brain.
+
+    - id: brain-not-voice
+      rule: forbid_import
+      from: brain
+      to: voice
+      rationale: >
+        Business rules must not depend on the copilot layer. Brain
+        is pure and testable in isolation; voice is an adapter.
+
+  # ─────────────────────────────────────────────────────────────────
+  # CONNECTED DOMAINS
+  # Sub-anatomies that plug into this root system.
+  # Each domain has its own anatomy.yaml with its own organs + rules.
+  # ─────────────────────────────────────────────────────────────────
+  connected_domains:
+    - name: tanglehealth
+      path: domains/tanglehealth
+      manifest: domains/tanglehealth/anatomy.yaml
+      description: >
+        Healthcare domain — patient records, appointments, clinical
+        copilot. Connects to root via @was-os/kit and its own MCP
+        server for domain-specific tools.
